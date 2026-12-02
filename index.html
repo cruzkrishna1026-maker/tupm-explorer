@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="tup_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="discover.css">
+    <link rel="stylesheet" href="faq.css">
+    <title>HOME | TUP-Manila Campus Map</title>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="home"><img src="tup_logo.png" width="60px">TUPM-EXPLORER</a>
+
+        <ul class="links">
+            <li><a class="link-items active-link" href="index.html">Home</a></li>
+            <li><a class="link-items" href="discover.html">Discover</a></li>
+            <li><a class="link-items" href="faq.html">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Find your way around TUP-Manila.</h1>
+        <p>Tap any building on the map to see what it is and what’s inside.</p>
+        <a class="btn" href="#map">Explore the map</a>
+    </header>
+
+    <main id="map" class="explorer">
+        <section class="map-wrap" aria-label="TUP-Manila campus map">
+            <img class="map-img" src="campus-map.jpg" alt="TUP-Manila campus map" width="1080" height="777">
+            <svg class="map-hotspots" viewBox="0 0 1080 777" id="hotspots"></svg>
+        </section>
+
+        <aside class="sidebar">
+            <input id="search" type="search" placeholder="Search a building…" aria-label="Search a building">
+            <ul id="building-list" class="building-list"></ul>
+        </aside>
+    </main>
+
+    <footer>GUIDE-ME · TUP-Manila campus guide</footer>
+
+    <div class="modal" id="modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+            <img id="modal-img" alt="">
+            <div class="modal-body">
+                <span class="badge" id="modal-badge"></span>
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+                <div class="floors" id="modal-floors" hidden></div>
+                <ul class="items" id="modal-items" hidden></ul>
+                <button type="button" class="back" id="modal-back" hidden>&larr; Back to building</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="home.js"></script>
+</body>
+</html>

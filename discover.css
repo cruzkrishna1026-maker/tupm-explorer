@@ -1,0 +1,110 @@
+.active-link{ border-bottom: 2px solid white; padding-bottom: 2px; }
+
+/* ---------- hero ---------- */
+.d-hero{
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--red) 0%, var(--maroon) 100%);
+    color: white;
+    text-align: center;
+    padding: 70px 20px 110px;
+}
+.blob{ position: absolute; border-radius: 50%; filter: blur(2px); opacity: .18; background: white; animation: float 9s ease-in-out infinite; }
+.b1{ width: 320px; height: 320px; top: -110px; left: -80px; }
+.b2{ width: 220px; height: 220px; bottom: -80px; right: 8%; animation-delay: -4s; }
+@keyframes float{ 50%{ transform: translateY(26px) scale(1.06); } }
+.eyebrow{ position: relative; letter-spacing: 3px; text-transform: uppercase; font-size: .8rem; margin: 0 0 6px; opacity: .85; }
+.d-hero h1{
+    position: relative;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight: normal;
+    font-size: clamp(4rem, 15vw, 9rem);
+    line-height: 1;
+    margin: 0;
+    letter-spacing: 2px;
+}
+.d-hero h1 span{ color: transparent; -webkit-text-stroke: 2px white; }
+.lead{ position: relative; max-width: 48ch; margin: 14px auto 34px; font-size: 1.1rem; opacity: .92; }
+.stats{ position: relative; display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.stats div{ background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(6px); border-radius: 16px; padding: 14px 26px; min-width: 130px; }
+.stats strong{ display: block; font-family: Impact, 'Arial Narrow Bold', sans-serif; font-weight: normal; font-size: 2.2rem; }
+.stats span{ font-size: .85rem; opacity: .9; }
+
+/* ---------- timeline ---------- */
+.timeline-sec{ max-width: 1200px; margin: -56px auto 0; padding: 0 20px; position: relative; }
+.timeline-sec h2{ display: none; }
+.timeline{
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 10px 4px 22px;
+    scroll-snap-type: x proximity;
+}
+.milestone{
+    flex: 0 0 230px;
+    scroll-snap-align: start;
+    background: white;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--red);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 8px 24px rgba(122,15,28,.12);
+    transition: transform .25s;
+}
+.milestone:hover{ transform: translateY(-6px); }
+.milestone b{ font-family: Impact, 'Arial Narrow Bold', sans-serif; font-weight: normal; font-size: 2rem; color: var(--red); display: block; }
+.milestone p{ margin: 4px 0 0; font-size: .92rem; line-height: 1.45; }
+
+/* ---------- finder ---------- */
+.finder{ max-width: 1200px; margin: 20px auto 60px; padding: 0 20px; }
+.controls{ display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+#q{ flex: 1 1 260px; padding: 13px 18px; border: 2px solid var(--line); border-radius: 999px; font: inherit; background: white; }
+#q:focus{ outline: none; border-color: var(--red); }
+.chips{ display: flex; gap: 8px; flex-wrap: wrap; }
+.chip{ border: 2px solid var(--line); background: white; color: var(--ink); padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; transition: all .2s; }
+.chip:hover{ border-color: var(--red); }
+.chip.on{ background: var(--red); border-color: var(--red); color: white; }
+.btn-surprise{ border: 0; background: var(--maroon); color: white; padding: 11px 22px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+.btn-surprise:hover{ background: var(--red); transform: rotate(-2deg) scale(1.05); }
+.count{ color: #8a6a6e; margin: 18px 0 8px; }
+
+.grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card{
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 22px;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .5s, transform .5s, box-shadow .25s, border-color .25s;
+}
+.card.in{ opacity: 1; transform: none; }
+.card:hover{ transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(122,15,28,.2); border-color: var(--red); }
+.card::after{ content: attr(data-n); position: absolute; right: 14px; top: -6px; font-family: Impact, sans-serif; font-size: 5rem; color: var(--red-soft); z-index: 0; }
+.card > *{ position: relative; z-index: 1; }
+.card .ico{ display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--red-soft); font-size: 1.7rem; margin-bottom: 14px; transition: transform .3s; }
+.card:hover .ico{ transform: rotate(-10deg) scale(1.12); background: var(--red); }
+.card h3{ margin: 8px 0 6px; font-size: 1.1rem; color: var(--maroon); }
+.card p{ margin: 0; font-size: .92rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cat{ font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--red); }
+.card[data-cat="admin"] .cat{ color: var(--maroon); }
+.card[data-cat="student"] .cat{ color: #e0605a; }
+.card .more{ display: inline-block; margin-top: 12px; font-weight: 700; color: var(--red); font-size: .9rem; }
+.empty{ grid-column: 1 / -1; text-align: center; padding: 50px 0; color: #8a6a6e; }
+
+/* ---------- popup extras ---------- */
+.modal-hero{ height: 150px; display: grid; place-items: center; background: linear-gradient(135deg, var(--red), var(--maroon)); font-size: 4.5rem; }
+.modal-body h3{ margin: 20px 0 10px; font-size: .85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--red); }
+.tags{ display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span{ background: var(--red-soft); color: var(--maroon); padding: 6px 13px; border-radius: 999px; font-size: .88rem; font-weight: 500; }
+.btn-map{ display: inline-block; margin-top: 22px; background: var(--red); color: white; text-decoration: none; font-weight: 700; padding: 11px 22px; border-radius: 999px; transition: background .2s; }
+.btn-map:hover{ background: var(--maroon); }
+.modal-card{ max-height: 92vh; overflow-y: auto; }
+
+@media (max-width: 900px){ nav{ flex-wrap: wrap; gap: 8px; } }

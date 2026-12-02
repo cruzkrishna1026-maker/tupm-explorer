@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="tup_logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="discover.css">
+        <link rel="stylesheet" href="faq.css">
+    <title>DISCOVER | TUP-Manila Campus Map</title>
+</head>
+<body>
+    <nav>
+        <a class="logo" href="home"><img src="tup_logo.png" width="60px">TUPM-EXPLORER</a>
+
+        <ul class="links">
+            <li><a class="link-items" href="index.html">Home</a></li>
+            <li><a class="link-items active-link" href="discover.html">Discover</a></li>
+            <li><a class="link-items" href="faq.html">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <header class="d-hero">
+        <div class="blob b1"></div><div class="blob b2"></div>
+        <p class="eyebrow">TUP-Manila · Ermita campus</p>
+        <h1>Dis<span>cover</span></h1>
+        <p class="lead">Labs, studios, chapels and courts. Every corner of campus has a story, so dig in.</p>
+        <div class="stats">
+            <div><strong data-count="25">0</strong><span>places to explore</span></div>
+            <div><strong data-count="3.6" data-dec="1">0</strong><span>hectares of campus</span></div>
+            <div><strong data-count="1916" data-plain="1">0</strong><span>home in Ermita since</span></div>
+        </div>
+    </header>
+
+    <section class="timeline-sec">
+        <h2>A century in a scroll</h2>
+        <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="finder">
+        <div class="controls">
+            <input id="q" type="search" placeholder="Search a place, lab or office…" aria-label="Search">
+            <div class="chips" id="chips"></div>
+            <button class="btn-surprise" id="surprise" type="button">🎲 Surprise me</button>
+        </div>
+        <p class="count" id="count"></p>
+        <div class="grid" id="grid"></div>
+    </section>
+
+    <footer>GUIDE-ME · TUP-Manila campus guide</footer>
+
+    <div class="modal" id="modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+            <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+            <div class="modal-hero" id="m-hero"><span id="m-icon"></span></div>
+            <div class="modal-body">
+                <span class="badge" id="m-badge"></span>
+                <h2 id="m-title"></h2>
+                <p id="m-about"></p>
+                <h3>What’s inside</h3>
+                <div class="tags" id="m-inside"></div>
+                <a class="btn-map" href="index.html#map">📍 Find it on the map</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="discover.js"></script>
+</body>
+</html>
